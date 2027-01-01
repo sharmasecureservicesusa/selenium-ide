@@ -1,0 +1,28 @@
+{
+  "name": "side-code-export",
+  "version": "4.1.0-beta.3",
+  "description": "Utils for code export from Selenium IDE",
+  "repository": "https://github.com/SeleniumHQ/selenium-ide",
+  "keywords": [
+    "selenium",
+    "ide",
+    "export"
+  ],
+  "license": "Apache-2.0",
+  "scripts": {
+    "build": "tsc",
+    "clean": "rm -rf dist tsconfig.tsbuildinfo node_modules",
+    "watch": "tsc --watch"
+  },
+  "bin": {
+    "side-code-export": "bin.js"
+  },
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "dependencies": {
+    "@seleniumhq/side-model": "workspace:*",
+    "@seleniumhq/side-runtime": "workspace:*",
+    "commander": "^15.0.0"
+  },
+  "gitHead": "f58e327e7616e23a3e926e4b80cf9952164e5744"
+}

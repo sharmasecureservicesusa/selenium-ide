@@ -4,10 +4,9 @@ const path = require('path')
 module.exports = {
   babelrcRoots: fs
     .readdirSync(path.join(__dirname, 'packages'))
-    .map(dirname => path.join(__dirname, 'packages', dirname))
-    .filter(dirpath => {
+    .map((dirname) => path.join(__dirname, 'packages', dirname))
+    .filter((dirpath) => {
       const stats = fs.statSync(dirpath)
-
       return stats.isDirectory()
     }),
   overrides: [
@@ -21,13 +20,9 @@ module.exports = {
       '@babel/preset-env',
       {
         targets: {
-          node: '8',
+          node: '22',
         },
       },
     ],
-  ],
-  plugins: [
-    '@babel/plugin-proposal-export-namespace-from',
-    '@babel/plugin-proposal-class-properties',
   ],
 }

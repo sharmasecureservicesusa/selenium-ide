@@ -1,16 +1,15 @@
 {
   "name": "@seleniumhq/side-testkit",
-  "version": "3.5.10",
-  "private": true,
+  "version": "4.1.0-beta.3",
+  "private": false,
   "description": "Selenium IDE test stuff",
   "author": "Tomer <tomer@corevo.io>",
   "homepage": "http://github.com/SeleniumHQ/selenium-ide",
   "license": "Apache-2.0",
   "scripts": {
-    "build": "babel --root-mode upward -d dist src --extensions \".js,.jsx,.ts,.tsx\" --source-maps true",
-    "clean": "rm -rf dist",
-    "prepublishOnly": "yarn clean && yarn build",
-    "watch": "yarn build -w"
+    "build": "tsc",
+    "clean": "rm -rf dist tsconfig.tsbuildinfo node_modules",
+    "watch": "tsc --watch"
   },
   "main": "dist/index.js",
   "files": [
@@ -24,6 +23,9 @@
     "url": "https://github.com/SeleniumHQ/selenium-ide/issues"
   },
   "dependencies": {
-    "express": "^4.16.4"
+    "express": "^5.3.0"
+  },
+  "devDependencies": {
+    "@types/express": "^5.0.6"
   }
 }

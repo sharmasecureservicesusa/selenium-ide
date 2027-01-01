@@ -1,21 +1,22 @@
 {
   "name": "@seleniumhq/side-migrate",
-  "version": "3.5.10",
-  "private": true,
+  "version": "4.1.0-beta.3",
+  "private": false,
   "description": "Selenium IDE format migrations",
   "author": "Tomer <tomer@corevo.io>",
   "homepage": "http://github.com/SeleniumHQ/selenium-ide",
   "license": "Apache-2.0",
   "scripts": {
-    "build": "babel --root-mode upward -d dist src --extensions \".js,.jsx,.ts,.tsx\" --source-maps true",
-    "clean": "rm -rf dist",
-    "prepublishOnly": "yarn clean && yarn build",
-    "watch": "yarn build -w"
+    "build": "tsc",
+    "clean": "rm -rf dist tsconfig.tsbuildinfo node_modules",
+    "watch": "tsc --watch"
   },
   "main": "dist/migrate.js",
   "files": [
+    "bin.js",
     "dist"
   ],
+  "bin": "bin.js",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/SeleniumHQ/selenium-ide.git"
@@ -23,11 +24,13 @@
   "bugs": {
     "url": "https://github.com/SeleniumHQ/selenium-ide/issues"
   },
-  "devDependencies": {},
+  "devDependencies": {
+    "@types/xml-escape": "1.1.3"
+  },
   "dependencies": {
-    "@seleniumhq/side-model": "^3.5.10",
+    "@seleniumhq/side-model": "workspace:*",
     "unescape": "^1.0.1",
     "xml-escape": "^1.1.0",
-    "xml-js": "^1.5.2"
+    "xml-js": "^1.6.11"
   }
 }

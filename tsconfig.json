@@ -1,33 +1,65 @@
 {
   "compilerOptions": {
-    "target": "es2017",
-    "module": "commonjs",
-    "lib": ["es2017", "dom"],
-    "declaration": true,
-    "declarationMap": true,
-    "composite": true,
-    "resolveJsonModule": false,
-    // "importHelpers": true,
-    // "isolatedModules": true,
-
-    "strict": true,
-
-    /* Additional Checks */
-    "noUnusedLocals": true,
-    "noUnusedParameters": true,
-    "noImplicitReturns": true,
-    "noImplicitAny": false,
-    "noFallthroughCasesInSwitch": true,
-
-    /* Module Resolution Options */
-    "moduleResolution": "node",
-    "esModuleInterop": true,
-    "types": [
-      "node",
-      "jest"
-    ]
+    "strictNullChecks": false,
+    "inlineSourceMap": true,
+    "inlineSources": true,
   },
-  "exclude": [
-    "**/dist/**/*"
+  "exclude": ["node_modules", "packages/*/node_modules"],
+  "include": [],
+  "references": [
+    {
+      "path": "./packages/code-export-csharp-commons"
+    },
+    {
+      "path": "./packages/code-export-csharp-nunit"
+    },
+    {
+      "path": "./packages/code-export-csharp-xunit"
+    },
+    {
+      "path": "./packages/code-export-java-junit"
+    },
+    {
+      "path": "./packages/code-export-javascript-mocha"
+    },
+    {
+      "path": "./packages/code-export-python-pytest"
+    },
+    {
+      "path": "./packages/code-export-ruby-rspec"
+    },
+    {
+      "path": "./packages/side-api"
+    },
+    {
+      "path": "./packages/side-code-export"
+    },
+    {
+      "path": "./packages/side-commons"
+    },
+    {
+      "path": "./packages/side-example-suite"
+    },
+    {
+      "path": "./packages/side-migrate"
+    },
+    {
+      "path": "./packages/side-model"
+    },
+    {
+      "path": "./packages/side-runner"
+    },
+    {
+      "path": "./packages/side-runtime"
+    },
+    {
+      "path": "./packages/side-testkit"
+    },
+    {
+      "path": "./packages/side-test-metaparser"
+    },
+    {
+      "path": "./packages/webdriver-testkit"
+    }
   ]
 }

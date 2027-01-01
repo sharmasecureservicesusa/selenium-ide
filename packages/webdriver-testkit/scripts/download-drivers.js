@@ -15,6 +15,19 @@
 // specific language governing permissions and limitations
 // under the License.
 
-const { updateDrivers } = require('../')
+// Ask Selenium Manager for the Chrome and Firefox drivers ahead of the tests,
+// so the first test doesn't time out while the drivers download.
+// selenium-webdriver picks the Selenium Manager binary for this OS and CPU.
+const { binaryPaths } = require('selenium-webdriver/common/seleniumManager')
 
-updateDrivers()
+for (const browser of ['chrome', 'firefox']) {
+  const { driverPath, browserPath } = binaryPaths([
+    '--browser',
+    browser,
+    '--language-binding',
+    'javascript',
+    '--output',
+    'json',
+  ])
+  console.log(`${browser}: driver ${driverPath}, browser ${browserPath}`)
+}

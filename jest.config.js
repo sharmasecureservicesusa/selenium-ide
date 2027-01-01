@@ -1,9 +1,22 @@
 module.exports = {
-  testEnvironment: 'node',
-  reporters: ['default'],
-  transform: { '^.+\\.jsx?$': 'babel-jest' },
-  testMatch: ['**/__tests__/*.js', '**/__tests__/**/*.js'],
+  globals: {
+    'ts-jest': {
+      tsConfig: 'tsconfig.base.json',
+    },
+  },
+  projects: ['<rootDir>/packages/*/jest.config.js'],
+  testEnvironment: 'jsdom',
+  testEnvironmentOptions: {
+    url: 'http://localhost/index.html',
+  },
   moduleNameMapper: {
-    'seleniumide/(.*)': '<rootDir>/$1',
-  }
-};
+    '^.+\\.(css|scss)$': 'identity-obj-proxy',
+  },
+  setupFilesAfterEnv: ['./scripts/jest/test.config.js'],
+  testMatch: ['**/__test?(s)__/**/*.spec.[jt]s?(x)'],
+  testPathIgnorePatterns: ['/node_modules/'],
+  transform: {
+    '^.+\\.jsx?$': 'babel-jest',
+    '^.+\\.tsx?$': 'ts-jest',
+  },
+}

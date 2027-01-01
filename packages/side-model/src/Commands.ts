@@ -21,13 +21,10 @@ export interface CommandType {
   name: string
   description: string
   target?: ArgType
+  value?: ArgType
 }
 
-export interface CommandTypes {
-  [key: string]: CommandType
-}
-
-export default {
+const commands = {
   acceptAlert: {
     name: 'accept alert',
     description: `Affects a currently showing alert. This 
@@ -224,8 +221,7 @@ export default {
   },
   echo: {
     name: 'echo',
-    description: `Prints the specified message into the third table cell in 
-        your Selenese tables. Useful for debugging.`,
+    description: `Prints the specified message. Useful for debugging.`,
     target: ArgTypes.message,
   },
   editContent: {
@@ -258,7 +254,7 @@ export default {
         as the body of an anonymous function.  To store the return value, use 
         the 'return' keyword and provide a variable name in the value input field.`,
     target: ArgTypes.script,
-    value: ArgTypes.variableName,
+    value: ArgTypes.variableNameOptional,
   },
   executeAsyncScript: {
     name: 'execute async script',
@@ -268,7 +264,7 @@ export default {
         The Promise result will be saved on the variable if you use the 'return' 
         keyword.`,
     target: ArgTypes.script,
-    value: ArgTypes.variableName,
+    value: ArgTypes.variableNameOptional,
   },
   forEach: {
     name: 'for each',
@@ -531,7 +527,7 @@ export default {
   verifyNotEditable: {
     name: 'verify not editable',
     description: `Soft assert whether the specified input element is not 
-        editable (e.g., hasn't been disabled). The test will continue even if the verify fails.`,
+        editable (e.g., has been disabled). The test will continue even if the verify fails.`,
     target: ArgTypes.locator,
   },
   verifyNotSelectedValue: {
@@ -539,7 +535,7 @@ export default {
     description: `Soft assert that the expected element has not been chosen 
         in a select menu by its option attribute. The test will continue even if the verify fails.`,
     target: ArgTypes.selectLocator,
-    value: ArgTypes.option,
+    value: ArgTypes.optionLocator,
   },
   verifyNotText: {
     name: 'verify not text',
@@ -560,7 +556,7 @@ export default {
     description: `Soft assert that the expected element has been chosen in 
         a select menu by its option attribute. The test will continue even if the verify fails.`,
     target: ArgTypes.selectLocator,
-    value: ArgTypes.option,
+    value: ArgTypes.optionLocator,
   },
   verifyText: {
     name: 'verify text',
@@ -620,6 +616,12 @@ export default {
     target: ArgTypes.locator,
     value: ArgTypes.waitTime,
   },
+  waitForText: {
+    name: 'wait for text',
+    description: 'Wait until the text of an element is present',
+    target: ArgTypes.locator,
+    value: ArgTypes.text,
+  },
   while: {
     name: 'while',
     description: `Create a loop that executes the proceeding commands 
@@ -627,4 +629,9 @@ export default {
     target: ArgTypes.conditionalExpression,
     value: ArgTypes.loopLimit,
   },
-} as CommandTypes
+}
+
+export default commands
+
+export type CommandTypes = typeof commands
+export type CommandKey = keyof CommandTypes
